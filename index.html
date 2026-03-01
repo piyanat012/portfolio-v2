@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - ปิยณัฐ วงค์วุฒิ (Piyanat Wongwut)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface: rgba(30, 41, 59, 0.6);
+            --primary: #3b82f6;
+            --secondary: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(30, 41, 59, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glow: rgba(59, 130, 246, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Prompt', 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.12), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.12), transparent 25%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 1s ease-out;
+            position: relative;
+        }
+
+        .profile-img-placeholder {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 0 30px var(--glow);
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+        }
+
+        .profile-img-placeholder:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 50px var(--glow);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .title {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            font-weight: 400;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem 3rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            opacity: 0.5;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 24px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            margin-right: 14px;
+            border-radius: 4px;
+        }
+
+        .section-content {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary) 0%, rgba(59, 130, 246, 0.1) 100%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 12px var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: #93c5fd;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            backdrop-filter: blur(4px);
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: rgba(59, 130, 246, 0.3);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+
+        @media (max-width: 768px) {
+            .container { padding: 2rem 1rem; }
+            h1 { font-size: 2.2rem; }
+            .glass-card { padding: 1.8rem 1.5rem; }
+            .timeline::before { left: 4px; }
+            .timeline { padding-left: 1.8rem; }
+            .timeline-item::before { left: -1.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="profile-img-placeholder">ป</div>
+            <h1>ปิยณัฐ วงค์วุฒิ</h1>
+            <div class="title">ผู้อำนวยการสถานศึกษา • นักกีฬาเยาวชนทีมชาติ • นักวิชาการ</div>
+        </header>
+
+        <div class="glass-card stagger-1">
+            <h2>ข้อมูลส่วนตัว (About Me)</h2>
+            <div class="section-content">
+                <p>บุคคลผู้มีความมุ่งมั่นและมีศักยภาพหลากหลายด้าน เติบโตจากการเป็นนักกีฬาฟุตบอลเยาวชนตัวแทนนักเรียนไทย สู่การเป็นนักวิชาการที่สำเร็จการศึกษาด้วยเกียรตินิยมอันดับหนึ่ง และก้าวเข้าสู่เส้นทางการเป็นนักบริหารการศึกษา ผสมผสานความมีวินัยจากกีฬา ความเป็นเลิศทางวิชาการ และการเสริมสร้างคุณค่าอย่างยั่งยืนเพื่อขับเคลื่อนและพัฒนาเยาวชนและสังคมไทย</p>
+            </div>
+        </div>
+
+        <div class="glass-card stagger-2">
+            <h2>ประสบการณ์และบทบาททางวิชาชีพ (Experience & Roles)</h2>
+            <div class="section-content timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">ปัจจุบัน</div>
+                    <div class="timeline-title">ผู้อำนวยการสถานศึกษา (School Director)</div>
+                    <div class="timeline-desc">
+                        โรงเรียนนางอยโพนปลาโหล สังกัดสำนักงานเขตพื้นที่การศึกษาประถมศึกษาสกลนคร เขต 1 (สพป.สกลนคร เขต 1)<br>
+                        บริบทด้านการบริหาร ควบคุมกำกับดูแลคุณภาพการศึกษาขั้นพื้นฐาน และนำนโยบายด้านตัวชี้วัดทางการศึกษาของภาครัฐสู่การพัฒนาผู้เรียนระดับภูมิภาค
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">พ.ศ. 2568</div>
+                    <div class="timeline-title">รางวัลนักบริหารภาครัฐ (ศิษย์เก่าดีเด่น)</div>
+                    <div class="timeline-desc">
+                        คณะวิทยาศาสตร์ มหาวิทยาลัยมหิดล<br>
+                        ได้รับการยกย่องในฐานะศิษย์เก่าดีเด่น สร้างคุณูปการและเป็นแบบอย่างที่ดีในการบริหารงานภาครัฐเพื่อสังคม
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">พ.ศ. 2566</div>
+                    <div class="timeline-title">ครูผู้ช่วยและบุคลากรทางการศึกษา</div>
+                    <div class="timeline-desc">
+                        สังกัด สพฐ. และส่วนราชการจังหวัดพิษณุโลก<br>
+                        ผ่านการคัดเลือกกลุ่มวิชาวิทยาศาสตร์และวิชาเอกหลากหลาย โดยมีวิสัยทัศน์ที่มุ่งมั่นเป็นกลไกขับเคลื่อนองค์ความรู้ให้กับนักเรียนระดับองค์รวม
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">พ.ศ. 2556</div>
+                    <div class="timeline-title">นักฟุตบอลตัวแทนนักเรียนไทย (U-18)</div>
+                    <div class="timeline-desc">
+                        กรุงปักกิ่ง, สาธารณรัฐประชาชนจีน (Beijing Cup International School Football Tournament 2013)<br>
+                        เป็นตัวแทนระดับชาติ สะท้อนศักยภาพด้านกีฬา ความแข็งแกร่ง และวินัยชั้นยอดซึ่งเป็นรากฐานสู่ความสำเร็จในอนาคตวิชาชีพ
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card stagger-3">
+            <h2>ประวัติการศึกษา (Education)</h2>
+            <div class="section-content timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">ระดับปริญญาตรี (เกียรตินิยมอันดับหนึ่ง)</div>
+                    <div class="timeline-title">วิทยาศาสตรบัณฑิต (การจัดการศัตรูพืชและสัตว์)</div>
+                    <div class="timeline-desc">
+                        คณะเกษตร มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตบางเขน<br>
+                        แสดงถึงความเป็นเลิศทางวิชาการ ควบคู่ไปกับการปฏิบัติหน้าที่ตัวแทนกีฬา
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">การอบรมและรางวัล</div>
+                    <div class="timeline-title">ประกาศนียบัตรนักบริหารชั้นสูงและวิชาชีพ</div>
+                    <div class="timeline-desc">
+                        รวมถึงการเชื่อมโยงกับหลักสูตรระดับสากล และบูรณาการองค์ความรู้ข้ามสายงาน (Interdisciplinary studies)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card stagger-4">
+            <h2>ทักษะและความเชี่ยวชาญ (Competencies & Skills)</h2>
+            <div class="section-content skills-container">
+                <span class="skill-tag">School Administration</span>
+                <span class="skill-tag">Public Administration</span>
+                <span class="skill-tag">Educational Leadership</span>
+                <span class="skill-tag">Sports Management</span>
+                <span class="skill-tag">Applied Sciences</span>
+                <span class="skill-tag">Strategic Planning</span>
+                <span class="skill-tag">Youth Development</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
